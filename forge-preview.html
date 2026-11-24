@@ -78,6 +78,13 @@
   footer{border-top:1px solid var(--line);text-align:center;padding:40px 20px;color:var(--mut)}
   footer p{font-family:var(--mono);font-size:12px;margin:3px 0}
   .motto{color:var(--cyan)}
+  /* owner (HSW365 owner PIN): VIP all access, every module open */
+  html.hsw-owner [data-hsw-paywall]{display:none!important}
+  html:not(.hsw-owner) [data-hsw-vip]{display:none!important}
+  html.hsw-owner .locked-body{filter:none;opacity:1;pointer-events:auto;user-select:auto;max-height:none}
+  html.hsw-owner .side a.lock{color:var(--mut)}
+  .side .vip{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--yellow)}
+  .vipbadge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--yellow);border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08);border-radius:999px;padding:6px 14px}
 </style>
 <meta name="robots" content="noindex, nofollow">
 </head>
@@ -85,7 +92,8 @@
 
 <header class="top"><div class="bar">
   <a href="hsw365-os.html" class="logo"><b>FORGE</b> <em>by HSW365</em></a>
-  <a href="https://hsw365.github.io/FORGE" class="btn btn-p">Unlock — $47</a>
+  <a href="https://hsw365.github.io/FORGE" class="btn btn-p" data-hsw-paywall>Unlock — $47</a>
+  <span class="vipbadge" data-hsw-vip>VIP · Owner</span>
 </div></header>
 
 <div class="shell">
@@ -96,17 +104,17 @@
     <a href="#m1"><span class="num">01</span> The Offer Equation <span class="free">FREE</span></a>
     <a href="#m2"><span class="num">02</span> Find the Painful Problem <span class="free">FREE</span></a>
     <a href="#m3"><span class="num">03</span> Value Stacking <span class="free">FREE</span></a>
-    <a href="#m4" class="lock"><span class="num">04</span> Pricing Psychology <span class="lk">LOCK</span></a>
-    <a href="#m4" class="lock"><span class="num">05</span> The Irresistible Guarantee <span class="lk">LOCK</span></a>
-    <a href="#m4" class="lock"><span class="num">06</span> Honest Scarcity &amp; Urgency <span class="lk">LOCK</span></a>
-    <a href="#m4" class="lock"><span class="num">07</span> Naming the Offer <span class="lk">LOCK</span></a>
-    <a href="#m4" class="lock"><span class="num">08</span> The Bonus Stack <span class="lk">LOCK</span></a>
-    <a href="#m4" class="lock"><span class="num">09</span> Objection Crushers <span class="lk">LOCK</span></a>
-    <a href="#m4" class="lock"><span class="num">10</span> One-Page Sales Argument <span class="lk">LOCK</span></a>
-    <a href="#m4" class="lock"><span class="num">11</span> Fast-Cash Launch Plan <span class="lk">LOCK</span></a>
-    <a href="#m4" class="lock"><span class="num">12</span> Deliver Without Burnout <span class="lk">LOCK</span></a>
-    <a href="#m4" class="lock"><span class="num">13</span> The Continuity Ladder <span class="lk">LOCK</span></a>
-    <a href="#m4" class="lock"><span class="num">14</span> The 48-Hour Forge Sprint <span class="lk">LOCK</span></a>
+    <a href="#m4" class="lock"><span class="num">04</span> Pricing Psychology <span class="lk" data-hsw-paywall>LOCK</span><span class="vip" data-hsw-vip>VIP</span></a>
+    <a href="#m4" class="lock"><span class="num">05</span> The Irresistible Guarantee <span class="lk" data-hsw-paywall>LOCK</span><span class="vip" data-hsw-vip>VIP</span></a>
+    <a href="#m4" class="lock"><span class="num">06</span> Honest Scarcity &amp; Urgency <span class="lk" data-hsw-paywall>LOCK</span><span class="vip" data-hsw-vip>VIP</span></a>
+    <a href="#m4" class="lock"><span class="num">07</span> Naming the Offer <span class="lk" data-hsw-paywall>LOCK</span><span class="vip" data-hsw-vip>VIP</span></a>
+    <a href="#m4" class="lock"><span class="num">08</span> The Bonus Stack <span class="lk" data-hsw-paywall>LOCK</span><span class="vip" data-hsw-vip>VIP</span></a>
+    <a href="#m4" class="lock"><span class="num">09</span> Objection Crushers <span class="lk" data-hsw-paywall>LOCK</span><span class="vip" data-hsw-vip>VIP</span></a>
+    <a href="#m4" class="lock"><span class="num">10</span> One-Page Sales Argument <span class="lk" data-hsw-paywall>LOCK</span><span class="vip" data-hsw-vip>VIP</span></a>
+    <a href="#m4" class="lock"><span class="num">11</span> Fast-Cash Launch Plan <span class="lk" data-hsw-paywall>LOCK</span><span class="vip" data-hsw-vip>VIP</span></a>
+    <a href="#m4" class="lock"><span class="num">12</span> Deliver Without Burnout <span class="lk" data-hsw-paywall>LOCK</span><span class="vip" data-hsw-vip>VIP</span></a>
+    <a href="#m4" class="lock"><span class="num">13</span> The Continuity Ladder <span class="lk" data-hsw-paywall>LOCK</span><span class="vip" data-hsw-vip>VIP</span></a>
+    <a href="#m4" class="lock"><span class="num">14</span> The 48-Hour Forge Sprint <span class="lk" data-hsw-paywall>LOCK</span><span class="vip" data-hsw-vip>VIP</span></a>
   </aside>
 
   <!-- CONTENT -->
@@ -156,21 +164,33 @@
 
     <!-- LOCK PREVIEW -->
     <section id="m4" class="mod lockm">
-      <span class="tag">Modules 04–14 · Locked</span>
+      <span class="tag" data-hsw-paywall>Modules 04–14 · Locked</span>
+      <span class="tag" data-hsw-vip style="color:var(--yellow)">Modules 04–14 · Open · VIP Owner</span>
       <h2>Where the money gets made</h2>
       <p>The first three modules set the foundation. The next eleven are the build — the exact plays used to launch offers that convert:</p>
       <div class="locked-body">
         <p>Pricing psychology: anchoring, the decoy tier, and why the middle option wins. The irresistible guarantee that reverses risk without exposing you. Honest scarcity that respects the buyer and still moves them. Naming so the offer sells itself in three words. The bonus stack that makes the price feel like a rounding error. Objection crushers mapped to every "but what about..." The one-page sales argument you can paste anywhere. The fast-cash launch plan for your first ten sales. Delivery systems so you don't drown in fulfillment. The continuity ladder that turns one sale into monthly income. And the 48-hour Forge Sprint to ship the whole thing this weekend.</p>
       </div>
       <div class="lockrow">
-        <span class="lockbadge">11 modules locked</span>
+        <span class="lockbadge" data-hsw-paywall>11 modules locked</span>
+        <span class="lockbadge" data-hsw-vip>11 modules open</span>
         <span class="lockbadge">14-part PDF build</span>
         <span class="lockbadge">Fill-in templates</span>
       </div>
     </section>
 
+    <!-- OWNER: VIP all access instead of the paywall -->
+    <div class="paywall" data-hsw-vip>
+      <span class="vipbadge">VIP · Owner</span>
+      <h2 style="margin-top:14px">The full FORGE is yours</h2>
+      <p>You're signed in as the owner. All 14 modules, the fill-in templates, and the 48-hour sprint are free for you. Nothing to pay.</p>
+      <div class="cta-row">
+        <a href="HSW365_Offer_Forge_System%20(1).pdf" class="btn btn-p" download>Download the full FORGE</a>
+        <a href="hsw365-os.html" class="btn btn-g">Back to HSW365 OS</a>
+      </div>
+    </div>
     <!-- PAYWALL -->
-    <div class="paywall">
+    <div class="paywall" data-hsw-paywall>
       <span class="kick">You've seen the foundation</span>
       <h2>Unlock the full FORGE</h2>
       <p>Get all 14 modules, the fill-in templates, and the 48-hour sprint. One payment, yours forever.</p>
@@ -189,6 +209,6 @@
   <p>HSW365 Media LLC · Vineland, NJ · book@hoodstar365.com</p>
   <p class="motto">Turn Negative Into Positive</p>
 </footer>
-
+<script src="owner-login.js?v=3" defer></script>
 </body>
 </html>
