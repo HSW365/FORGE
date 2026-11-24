@@ -150,6 +150,15 @@
   .foot .b b{color:var(--paper)}
   .foot .cash{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.12em;color:var(--cash)}
 
+  /* owner (HSW365 owner PIN): VIP all access */
+  html.hsw-owner [data-hsw-paywall]{display:none!important}
+  html:not(.hsw-owner) [data-hsw-vip]{display:none!important}
+  .vip-tag{display:inline-flex;align-items:center;gap:7px;font-family:"Space Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08);padding:6px 12px}
+  .modal .step0{display:none}
+  .modal .step0.on{display:block}
+  .modal .step0 .vip-tag{margin-bottom:16px}
+  .dlbtn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:6px}
+
   button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pillar{opacity:1;transform:none}.molten{background-position:50% 0}}
 </style>
@@ -164,7 +173,7 @@
 </head>
 <body>
 
-<nav><div class="wrap row"><div class="logo">HSW<b>365</b></div><a class="go" href="#offer">Get it — $47</a></div></nav>
+<nav><div class="wrap row"><div class="logo">HSW<b>365</b></div><a class="go" href="#offer"><span data-hsw-paywall>Get it — $47</span><span data-hsw-vip>VIP · Owner</span></a></div></nav>
 
 <header class="hero">
   <div class="coals" aria-hidden="true"></div>
@@ -174,8 +183,9 @@
     <div class="word molten">FORGE</div>
     <p class="lede"><b>The Offer Packaging System.</b> Name it, price it, stack it, guarantee it, launch it — the framework, the worksheets, the AI engine, and the swipe copy, all in one.</p>
     <div class="cta">
-      <button class="forge-btn" data-buy>Forge my offer — $47</button>
-      <div class="under">PAY WITH <b>CASH APP</b> &nbsp;·&nbsp; INSTANT DELIVERY</div>
+      <button class="forge-btn" data-buy><span data-hsw-paywall>Forge my offer — $47</span><span data-hsw-vip>Open Offer Forge — VIP</span></button>
+      <div class="under" data-hsw-paywall>PAY WITH <b>CASH APP</b> &nbsp;·&nbsp; INSTANT DELIVERY</div>
+      <div class="under" data-hsw-vip>VIP · OWNER &nbsp;·&nbsp; <b>FREE FOR YOU</b></div>
     </div>
   </div>
 </header>
@@ -259,9 +269,11 @@ value stack · guarantee · sales copy ·
           <div class="li"><em>05</em> The Ship It launch checklist</div>
         </div>
         <div class="pay">
-          <div class="price"><s>$97</s>$47</div>
-          <button class="forge-btn" data-buy>Get Offer Forge</button>
-          <div class="methods">Pay with <b>Cash App</b>.<br/>Delivered to your email.</div>
+          <div class="price" data-hsw-paywall><s>$97</s>$47</div>
+          <div class="price" data-hsw-vip><s>$47</s>FREE</div>
+          <button class="forge-btn" data-buy><span data-hsw-paywall>Get Offer Forge</span><span data-hsw-vip>Open Offer Forge</span></button>
+          <div class="methods" data-hsw-paywall>Pay with <b>Cash App</b>.<br/>Delivered to your email.</div>
+          <div class="methods" data-hsw-vip><span class="vip-tag">VIP · Owner</span><br/>Yours free. No payment.</div>
           <div class="sku">SKU HSW365-FORGE-V01</div>
         </div>
       </div>
@@ -281,6 +293,14 @@ value stack · guarantee · sales copy ·
   <div class="modal">
     <button class="x" id="close" aria-label="Close">&times;</button>
     <div class="pad">
+      <div class="step0" id="step0">
+        <span class="vip-tag">VIP · Owner</span>
+        <h4>Offer Forge is yours</h4>
+        <div class="sub">You're signed in as the owner. VIP all access: no Cash App, no order code, nothing to pay.</div>
+        <a class="forge-btn dlbtn" id="ownerPdf" href="#" download>Download the PDF</a>
+        <a class="ghost" href="forge-preview.html" style="display:block;text-align:center">Open the full FORGE system</a>
+      </div>
+
       <div class="step1" id="step1">
         <h4>Get Offer Forge</h4>
         <div class="sub">Enter your email — that's where the PDF lands after payment.</div>
@@ -324,7 +344,17 @@ value stack · guarantee · sales copy ·
   let orderCode="";
 
   function showToast(html,ms=5000){toast.innerHTML=html;toast.classList.add('show');clearTimeout(showToast._t);showToast._t=setTimeout(()=>toast.classList.remove('show'),ms);}
-  function openModal(){ovl.classList.add('open');step1.classList.remove('off');step2.classList.remove('on');errEl.textContent="";setTimeout(()=>emailEl.focus(),60);}
+  const step0=document.getElementById('step0'), ownerPdf=document.getElementById('ownerPdf');
+  // The owner (HSW365 owner PIN, verified by the owner-pin service) gets the product free: no checkout.
+  function openOwner(){
+    ownerPdf.href=encodeURI('HSW365_Offer_Forge_System (1).pdf');
+    step0.classList.add('on');step1.classList.add('off');step2.classList.remove('on');
+    ovl.classList.add('open');setTimeout(()=>ownerPdf.focus(),60);
+  }
+  function openModal(){
+    if(window.HSW_OWNER){openOwner();return;}
+    ovl.classList.add('open');step0.classList.remove('on');step1.classList.remove('off');step2.classList.remove('on');errEl.textContent="";setTimeout(()=>emailEl.focus(),60);
+  }
   function closeModal(){ovl.classList.remove('open');}
 
   document.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',openModal));
@@ -333,6 +363,7 @@ value stack · guarantee · sales copy ·
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 
   async function submit(){
+    if(window.HSW_OWNER){openOwner();return;}
     const email=(emailEl.value||'').trim();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){errEl.textContent="Enter a valid email.";emailEl.focus();return;}
     errEl.textContent=""; nextBtn.disabled=true; nextBtn.textContent="Forging your code…";
@@ -364,6 +395,6 @@ value stack · guarantee · sales copy ·
   document.querySelectorAll('.pillar').forEach((p,i)=>{p.style.transitionDelay=(i*55)+'ms';io.observe(p);});
 </script>
 <script src="https://calltwin.onrender.com/owner-signin.js" defer></script>
-<script src="owner-login.js" defer></script>
+<script src="owner-login.js?v=3" defer></script>
 </body>
 </html>

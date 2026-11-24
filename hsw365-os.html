@@ -99,6 +99,11 @@
   footer .logo{font-size:26px;margin-bottom:10px}
   footer p{font-family:var(--mono);font-size:12px;margin:4px 0}
   .motto{color:var(--cyan)}
+  /* owner (HSW365 owner PIN): VIP all access, every plan included */
+  html.hsw-owner [data-hsw-paywall]{display:none!important}
+  html:not(.hsw-owner) [data-hsw-vip]{display:none!important}
+  .vipbadge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--yellow);border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08);border-radius:999px;padding:6px 14px}
+  .plan .vipbadge{align-self:flex-start}
 </style>
 <meta name="robots" content="noindex, nofollow">
 </head>
@@ -110,7 +115,8 @@
     <a href="#modules">Modules</a>
     <a href="#proof">Proof</a>
     <a href="#pricing">Pricing</a>
-    <a href="forge-preview.html" class="btn btn-p" style="padding:9px 18px;font-size:14px">Explore Free</a>
+    <a href="forge-preview.html" class="btn btn-p" style="padding:9px 18px;font-size:14px" data-hsw-paywall>Explore Free</a>
+    <span class="vipbadge" data-hsw-vip>VIP · Owner</span>
   </div>
 </div></nav>
 
@@ -205,7 +211,8 @@
         <li>Full FORGE + Build Series</li>
         <li>Priority updates</li>
       </ul>
-      <a href="#get" class="btn btn-p">Get the Clone</a>
+      <a data-hsw-paywall href="#get" class="btn btn-p">Get the Clone</a>
+      <span class="vipbadge" data-hsw-vip>Included · VIP Owner</span>
     </div>
     <div class="plan">
       <h3>AI Team</h3>
@@ -216,7 +223,8 @@
         <li><b>QUEENEE</b> AI front desk</li>
         <li>Booking + SMS follow-up</li>
       </ul>
-      <a href="#get" class="btn btn-g">Build my team</a>
+      <a data-hsw-paywall href="#get" class="btn btn-g">Build my team</a>
+      <span class="vipbadge" data-hsw-vip>Included · VIP Owner</span>
     </div>
     <div class="plan">
       <h3>Empire</h3>
@@ -239,7 +247,8 @@
   <p>Walk through the full FORGE system and the Build Series with nothing locked behind a signup wall. When it clicks, one tap turns on the OS.</p>
   <div class="cta-row" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
     <a href="forge-preview.html" class="btn btn-p">Explore FORGE free</a>
-    <a href="https://cash.app/$hsw365" class="btn btn-g">Activate the OS</a>
+    <a href="https://cash.app/$hsw365" class="btn btn-g" data-hsw-paywall>Activate the OS</a>
+    <span class="vipbadge" data-hsw-vip style="align-self:center">VIP · Owner · Every plan included</span>
   </div>
   <div class="mini">Cash App $hsw365 · book@hoodstar365.com</div>
 </div></section>
@@ -252,6 +261,6 @@
 </footer>
 
 <script src="https://calltwin.onrender.com/owner-signin.js" defer></script>
-<script src="owner-login.js" defer></script>
+<script src="owner-login.js?v=3" defer></script>
 </body>
 </html>
