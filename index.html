@@ -333,15 +333,25 @@ value stack · guarantee · sales copy ·
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-  const SUPABASE_URL = "https://ucgymjcenpddqshokybj.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_jhGeMveNoNVrWMP3T3Nzvw_4P8XuhMc";
+  const ORDER_API="https://hsw365-chat.onrender.com/queenee"; // the HSW365 helper; wakes up in about a minute after a quiet spell
   const CASHTAG = "hsw365", AMOUNT = 47;
 
   const ovl=document.getElementById('ovl'), step1=document.getElementById('step1'), step2=document.getElementById('step2');
   const emailEl=document.getElementById('email'), errEl=document.getElementById('err'), nextBtn=document.getElementById('next');
   const codeEl=document.getElementById('code'), codeInline=document.getElementById('codeInline'), openCash=document.getElementById('openCash');
   const toast=document.getElementById('toast');
-  let orderCode="";
+  let orderCode="", orderToken="";
+  // Keeps trying while the order desk wakes up.
+  async function order(body){
+    for(let i=0;;i++){
+      try{
+        const r=await fetch(ORDER_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(70000)});
+        if(r.status>=502&&i<4) throw 0;
+        return await r.json();
+      }catch(e){ if(i>=4) throw e; await new Promise(r=>setTimeout(r,4000)); }
+    }
+  }
+  const told=reported=>orderCode&&order({action:'pay',id:orderCode,token:orderToken,method:'cashapp',reported}).catch(()=>{});
 
   function showToast(html,ms=5000){toast.innerHTML=html;toast.classList.add('show');clearTimeout(showToast._t);showToast._t=setTimeout(()=>toast.classList.remove('show'),ms);}
   const step0=document.getElementById('step0'), ownerPdf=document.getElementById('ownerPdf');
@@ -368,19 +378,15 @@ value stack · guarantee · sales copy ·
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){errEl.textContent="Enter a valid email.";emailEl.focus();return;}
     errEl.textContent=""; nextBtn.disabled=true; nextBtn.textContent="Forging your code…";
     try{
-      const res=await fetch(`${SUPABASE_URL}/functions/v1/cashapp-order`,{
-        method:'POST',
-        headers:{'Content-Type':'application/json','Authorization':`Bearer ${SUPABASE_KEY}`,'apikey':SUPABASE_KEY},
-        body:JSON.stringify({email,product:'offer-forge'})
-      });
-      const data=await res.json();
-      if(!data.ok) throw new Error(data.error||'Could not create order');
+      const data=await order({action:'product',email,product:'offer-forge'});
+      if(!data.ok) throw new Error(data.error||'');
+      orderToken=data.token;
       orderCode=data.order_code;
       codeEl.textContent=orderCode; codeInline.textContent=orderCode;
       openCash.href=`https://cash.app/$${CASHTAG}/${AMOUNT}`;
       step1.classList.add('off'); step2.classList.add('on');
     }catch(e){
-      errEl.textContent="Couldn't reach the order desk. Try again.";
+      errEl.textContent=(e&&e.message&&!/fetch|JSON|abort|timed/i.test(e.message))?e.message:"Couldn't reach the order desk. Try again.";
     }finally{
       nextBtn.disabled=false; nextBtn.textContent="Continue to Cash App — $47";
     }
@@ -389,7 +395,8 @@ value stack · guarantee · sales copy ·
   emailEl.addEventListener('keydown',e=>{if(e.key==='Enter')submit();});
 
   document.getElementById('copyCode').addEventListener('click',()=>{navigator.clipboard?.writeText(orderCode);showToast('Code <b>'+orderCode+'</b> copied — paste it in the Cash App note.');});
-  document.getElementById('done').addEventListener('click',()=>{closeModal();showToast('Got it. Once your <b>$47</b> clears, your PDF is emailed.',6000);});
+  openCash.addEventListener('click',()=>told(false));
+  document.getElementById('done').addEventListener('click',()=>{told(true);closeModal();showToast('Got it. Once your <b>$47</b> clears, your PDF is emailed.',6000);});
 
   const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.2});
   document.querySelectorAll('.pillar').forEach((p,i)=>{p.style.transitionDelay=(i*55)+'ms';io.observe(p);});
